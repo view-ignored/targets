@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Select target package
+        required: true
+        type: choice
+        options:
+          - target-bun
+          - target-deno
+          - target-git
+          - target-jsr
+          - target-npm
+          - target-vsce
+          - target-yarn
+          - target-yarn-classic
+      release_type:
+        description: Select release type
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      dry_run:
+        description: Enable dry run
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.ref || github.ref }}
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Configure git author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "latest"
+
+      - uses: actions/setup-node@v6
+        with:
+          token: ${{ secrets.GH_DOTCOM_TOKEN }}
+          node-version: 26
+
+      - name: Bun install
+        run: bun install
+
+      - name: Build view-ignored
+        run: |
+          cd view-ignored
+          bun run prod
+
+      - name: Build packages
+        run: bun run build
+
+      - name: Run coverage
+        run: bun run coverage
+
+      - name: Run release
+        working-directory: packages/${{ inputs.package }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            bun run release:${{ inputs.release_type }} --ci --dry-run --git.requireCleanWorkingDir=false
+          else
+            bun run release:${{ inputs.release_type }} --ci --git.requireCleanWorkingDir=false
+          fi

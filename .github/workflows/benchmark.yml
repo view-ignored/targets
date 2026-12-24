@@ -1,0 +1,48 @@
+name: Benchmark
+
+on:
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.ref || github.ref }}
+          fetch-depth: 0
+          submodules: recursive
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "latest"
+
+      - uses: actions/setup-node@v6
+        with:
+          token: ${{ secrets.GH_DOTCOM_TOKEN }}
+          node-version: 26
+
+      - name: Bun install
+        run: bun install
+
+      - name: Build view-ignored
+        run: |
+          cd view-ignored
+          bun run prod
+
+      - name: Build targets
+        run: bun run build
+
+      - name: Benchmark Node
+        working-directory: benchmarks
+        run: bun scripts/bench.js --node
+
+      - name: Benchmark Bun
+        working-directory: benchmarks
+        run: bun scripts/bench.js

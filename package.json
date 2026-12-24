@@ -1,0 +1,32 @@
+{
+	"name": "@view-ignored/targets",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"workspaces": [
+		"packages/*",
+		"view-ignored"
+	],
+	"scripts": {
+		"build": "bun run --filter '@view-ignored/target-npm' prod && bun run --filter '@view-ignored/target-jsr' prod && bun run --filter '@view-ignored/target-deno' prod && bun run --filter '@view-ignored/target-bun' prod && bun run --filter '@view-ignored/target-git' prod && bun run --filter '@view-ignored/target-vsce' prod && bun run --filter '@view-ignored/target-yarn' prod && bun run --filter '@view-ignored/target-yarn-classic' prod",
+		"check": "bun run build && bun run --filter '@view-ignored/target-*' check",
+		"dev": "bun run --filter '@view-ignored/target-*' dev",
+		"test": "bun run build && bun run --filter '@view-ignored/target-*' test",
+		"coverage": "bun scripts/coverage.js",
+		"lint": "bun run --filter '@view-ignored/target-*' lint",
+		"fmt": "bun run --filter '@view-ignored/target-*' fmt",
+		"prerelease": "bun run --filter '@view-ignored/target-*' prerelease",
+		"ts-compat": "bun run --filter '@view-ignored/target-*' ts-compat",
+		"node-compat": "bun run --filter '@view-ignored/target-*' node-compat",
+		"bench": "bun benchmarks/scripts/bench.js",
+		"benchreadme": "bun benchmarks/scripts/benchreadme.js"
+	},
+	"devDependencies": {
+		"@npmcli/arborist": "^10.0.4",
+		"@view-ignored/target-git": "link:packages/target-git",
+		"@view-ignored/target-npm": "link:packages/target-npm",
+		"ignore-walk": "latest",
+		"mitata": "latest",
+		"npm-packlist": "^11.3.0"
+	}
+}

@@ -1,0 +1,3 @@
+[submodule "view-ignored"]
+	path = view-ignored
+	url = https://github.com/view-ignored/view-ignored.git
