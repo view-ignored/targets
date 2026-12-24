@@ -1,6 +1,6 @@
 {
 	"name": "@view-ignored/target-vsce",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "view-ignored target plugin for Vsce.",
 	"keywords": [
 		"create",
