@@ -1,6 +1,6 @@
 {
 	"name": "@view-ignored/target-git",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "view-ignored target plugin for Git.",
 	"keywords": [
 		"create",
