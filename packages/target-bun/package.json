@@ -1,6 +1,6 @@
 {
 	"name": "@view-ignored/target-bun",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "view-ignored target plugin for Bun.",
 	"keywords": [
 		"bun",
