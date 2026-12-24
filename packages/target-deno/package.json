@@ -71,7 +71,7 @@
 		"typescript": "npm:typescript@7.0.2",
 		"typescript5": "npm:typescript@~5.7.3",
 		"typescript6": "npm:typescript@^6.0.3",
-		"view-ignored": "workspace:*"
+		"view-ignored": "^0.13.2"
 	},
 	"peerDependencies": {
 		"view-ignored": "*"
@@ -80,7 +80,7 @@
 		"node": ">=22"
 	},
 	"dependencies": {
-		"@view-ignored/target-jsr": "workspace:*",
-		"@view-ignored/target-npm": "workspace:*"
+		"@view-ignored/target-jsr": "^0.1.0",
+		"@view-ignored/target-npm": "^0.1.0"
 	}
 }

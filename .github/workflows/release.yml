@@ -8,6 +8,7 @@ on:
         required: true
         type: choice
         options:
+          - all
           - target-bun
           - target-deno
           - target-git
@@ -24,6 +25,7 @@ on:
           - patch
           - minor
           - major
+          - no-increment
       dry_run:
         description: Enable dry run
         required: false
@@ -76,10 +78,23 @@ jobs:
         run: bun run coverage
 
       - name: Run release
-        working-directory: packages/${{ inputs.package }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            bun run release:${{ inputs.release_type }} --ci --dry-run --git.requireCleanWorkingDir=false
+          if [ "${{ inputs.package }}" = "all" ]; then
+            packages="target-git target-npm target-jsr target-deno target-bun target-vsce target-yarn target-yarn-classic"
           else
-            bun run release:${{ inputs.release_type }} --ci --git.requireCleanWorkingDir=false
+            packages="${{ inputs.package }}"
           fi
+          for pkg in $packages; do
+            cd "packages/$pkg"
+            if [ "${{ inputs.release_type }}" = "no-increment" ]; then
+              increment="--increment=$(node -p 'require("./package.json").version')"
+            else
+              increment="--increment=${{ inputs.release_type }}"
+            fi
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              bun run --bun release-it $increment --ci --dry-run --git.requireCleanWorkingDir=false
+            else
+              bun run --bun release-it $increment --ci --git.requireCleanWorkingDir=false
+            fi
+            cd ../..
+          done

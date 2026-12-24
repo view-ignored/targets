@@ -17,7 +17,7 @@
       "name": "@view-ignored/target-bun",
       "version": "0.1.0",
       "dependencies": {
-        "@view-ignored/target-npm": "workspace:*",
+        "@view-ignored/target-npm": "^0.1.0",
       },
       "devDependencies": {
         "@release-it/keep-a-changelog": "latest",
@@ -35,7 +35,7 @@
         "typescript": "npm:typescript@7.0.2",
         "typescript5": "npm:typescript@~5.7.3",
         "typescript6": "npm:typescript@^6.0.3",
-        "view-ignored": "workspace:*",
+        "view-ignored": "^0.13.2",
       },
       "peerDependencies": {
         "view-ignored": "*",
@@ -45,8 +45,8 @@
       "name": "@view-ignored/target-deno",
       "version": "0.1.0",
       "dependencies": {
-        "@view-ignored/target-jsr": "workspace:*",
-        "@view-ignored/target-npm": "workspace:*",
+        "@view-ignored/target-jsr": "^0.1.0",
+        "@view-ignored/target-npm": "^0.1.0",
       },
       "devDependencies": {
         "@release-it/keep-a-changelog": "latest",
@@ -64,7 +64,7 @@
         "typescript": "npm:typescript@7.0.2",
         "typescript5": "npm:typescript@~5.7.3",
         "typescript6": "npm:typescript@^6.0.3",
-        "view-ignored": "workspace:*",
+        "view-ignored": "^0.13.2",
       },
       "peerDependencies": {
         "view-ignored": "*",
@@ -89,7 +89,7 @@
         "typescript": "npm:typescript@7.0.2",
         "typescript5": "npm:typescript@~5.7.3",
         "typescript6": "npm:typescript@^6.0.3",
-        "view-ignored": "workspace:*",
+        "view-ignored": "^0.13.2",
       },
       "peerDependencies": {
         "view-ignored": "*",
@@ -99,7 +99,7 @@
       "name": "@view-ignored/target-jsr",
       "version": "0.1.0",
       "dependencies": {
-        "@view-ignored/target-npm": "workspace:*",
+        "@view-ignored/target-npm": "^0.1.0",
       },
       "devDependencies": {
         "@release-it/keep-a-changelog": "latest",
@@ -117,7 +117,7 @@
         "typescript": "npm:typescript@7.0.2",
         "typescript5": "npm:typescript@~5.7.3",
         "typescript6": "npm:typescript@^6.0.3",
-        "view-ignored": "workspace:*",
+        "view-ignored": "^0.13.2",
       },
       "peerDependencies": {
         "view-ignored": "*",
@@ -145,7 +145,7 @@
         "typescript": "npm:typescript@7.0.2",
         "typescript5": "npm:typescript@~5.7.3",
         "typescript6": "npm:typescript@^6.0.3",
-        "view-ignored": "workspace:*",
+        "view-ignored": "^0.13.2",
       },
       "peerDependencies": {
         "view-ignored": "*",
@@ -155,7 +155,7 @@
       "name": "@view-ignored/target-vsce",
       "version": "0.1.0",
       "dependencies": {
-        "@view-ignored/target-npm": "workspace:*",
+        "@view-ignored/target-npm": "^0.1.0",
       },
       "devDependencies": {
         "@release-it/keep-a-changelog": "latest",
@@ -173,7 +173,7 @@
         "typescript": "npm:typescript@7.0.2",
         "typescript5": "npm:typescript@~5.7.3",
         "typescript6": "npm:typescript@^6.0.3",
-        "view-ignored": "workspace:*",
+        "view-ignored": "^0.13.2",
       },
       "peerDependencies": {
         "view-ignored": "*",
@@ -183,7 +183,7 @@
       "name": "@view-ignored/target-yarn",
       "version": "0.1.0",
       "dependencies": {
-        "@view-ignored/target-npm": "workspace:*",
+        "@view-ignored/target-npm": "^0.1.0",
       },
       "devDependencies": {
         "@release-it/keep-a-changelog": "latest",
@@ -201,7 +201,7 @@
         "typescript": "npm:typescript@7.0.2",
         "typescript5": "npm:typescript@~5.7.3",
         "typescript6": "npm:typescript@^6.0.3",
-        "view-ignored": "workspace:*",
+        "view-ignored": "^0.13.2",
       },
       "peerDependencies": {
         "view-ignored": "*",
@@ -211,7 +211,7 @@
       "name": "@view-ignored/target-yarn-classic",
       "version": "0.1.0",
       "dependencies": {
-        "@view-ignored/target-npm": "workspace:*",
+        "@view-ignored/target-npm": "^0.1.0",
       },
       "devDependencies": {
         "@release-it/keep-a-changelog": "latest",
@@ -229,7 +229,7 @@
         "typescript": "npm:typescript@7.0.2",
         "typescript5": "npm:typescript@~5.7.3",
         "typescript6": "npm:typescript@^6.0.3",
-        "view-ignored": "workspace:*",
+        "view-ignored": "^0.13.2",
       },
       "peerDependencies": {
         "view-ignored": "*",
