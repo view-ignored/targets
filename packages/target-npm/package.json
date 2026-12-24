@@ -55,6 +55,9 @@
 		"ts-compat-5": "bun node_modules/typescript5/bin/tsc -p src/tsconfig.prod.json --noEmit --resolveJsonModule",
 		"ts-compat-6": "bun node_modules/typescript6/bin/tsc -p src/tsconfig.prod.json --noEmit"
 	},
+	"dependencies": {
+		"zeptomatch": "^2.1.0"
+	},
 	"devDependencies": {
 		"@release-it/keep-a-changelog": "latest",
 		"@types/bun": "latest",
@@ -78,8 +81,5 @@
 	},
 	"engines": {
 		"node": ">=22"
-	},
-	"dependencies": {
-		"zeptomatch": "^2.1.0"
 	}
 }

@@ -13,9 +13,10 @@ import {
 	type CustomRule,
 	makeGitSkipRule,
 } from "view-ignored/patterns"
-import { unixify, join, dirname, trimLeadingDotSlash } from "./unixify.js"
+
 import { HOME, XDG, resolvePath, loadRec, mergeConfig } from "./gitConfig.js"
 import { parseGitIndex } from "./gitIndex.js"
+import { unixify, join, dirname, trimLeadingDotSlash } from "./unixify.js"
 
 const globalIgnore = XDG ? join(XDG, "git/ignore") : join(HOME, ".config/git/ignore")
 

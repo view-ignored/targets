@@ -1,4 +1,3 @@
-import { npmManifestParse } from "./npmManifest.js"
 import {
 	compileSourceRules,
 	tryExtract,
@@ -10,6 +9,8 @@ import {
 	type GlobRule,
 	type Source,
 } from "view-ignored/patterns"
+
+import { npmManifestParse } from "./npmManifest.js"
 
 const decoder = new TextDecoder()
 

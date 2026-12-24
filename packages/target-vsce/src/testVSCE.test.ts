@@ -1,7 +1,7 @@
 import { describe, test, expect } from "bun:test"
 
-import { testScan } from "./testScan.test.js"
 import { makeVSCE } from "./index.js"
+import { testScan } from "./testScan.test.js"
 import { vsceManifestParse } from "./vsceManifest.js"
 
 const packageJson = JSON.stringify({

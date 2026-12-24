@@ -9,6 +9,7 @@ import {
 	type GlobRule,
 	makeGitSkipRule,
 } from "view-ignored/patterns"
+
 import { vsceManifestParse } from "./vsceManifest.js"
 
 let cachedVSCERule: GlobRule | null = null

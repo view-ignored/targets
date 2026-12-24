@@ -9,6 +9,7 @@ import {
 	type GlobRule,
 	makeGitSkipRule,
 } from "view-ignored/patterns"
+
 import { makeJsrInit } from "./jsrManifest.js"
 
 let cachedJSRRule: GlobRule | null = null

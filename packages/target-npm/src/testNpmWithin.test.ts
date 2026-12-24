@@ -1,7 +1,7 @@
 import { describe, test, expect } from "bun:test"
 
-import { testScan } from "./testScan.test.js"
 import { makeNPM } from "./index.js"
+import { testScan } from "./testScan.test.js"
 
 describe("NPM target with within option", () => {
 	const testTree = {

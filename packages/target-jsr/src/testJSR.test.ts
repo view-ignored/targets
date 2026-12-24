@@ -1,8 +1,8 @@
 import { describe, test, expect } from "bun:test"
 
-import { testScan } from "./testScan.test.js"
 import { makeJSR } from "./index.js"
 import { jsrManifestParse, makeJsrInit } from "./jsrManifest.js"
+import { testScan } from "./testScan.test.js"
 
 const jsrJson = JSON.stringify({ exports: "./mod.ts", name: "jsr-test", version: "1.0.0" })
 

@@ -1,14 +1,6 @@
 import type { Target } from "view-ignored/target"
 
 import {
-	type Extractor,
-	ruleTest,
-	ruleCompile,
-	type GlobRule,
-	type InternalRules,
-	makeGitSkipRule,
-} from "view-ignored/patterns"
-import {
 	createNpmContext,
 	initNpmContext,
 	makePatchedDepsRule,
@@ -19,6 +11,14 @@ import {
 	extractNoCaseNpmignore,
 	makePackageJsonExtractor,
 } from "@view-ignored/target-npm"
+import {
+	type Extractor,
+	ruleTest,
+	ruleCompile,
+	type GlobRule,
+	type InternalRules,
+	makeGitSkipRule,
+} from "view-ignored/patterns"
 
 let cachedYarnClassicAfterExcludesRule: GlobRule | null = null
 let cachedYarnClassicExcludesRule: GlobRule | null = null

@@ -1,7 +1,7 @@
 import { describe, test, expect } from "bun:test"
 
-import { testScan } from "./testScan.test.js"
 import { makeYarn } from "./index.js"
+import { testScan } from "./testScan.test.js"
 
 const packageJsonNoFiles = JSON.stringify({ name: "me", version: "0.0.1" })
 

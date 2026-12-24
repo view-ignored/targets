@@ -1,15 +1,6 @@
 import type { Target } from "view-ignored/target"
 
 import {
-	type Extractor,
-	ruleTest,
-	type Rule,
-	ruleCompile,
-	extractNpmignore,
-	type GlobRule,
-	makeGitSkipRule,
-} from "view-ignored/patterns"
-import {
 	createNpmContext,
 	initNpmContext,
 	makePatchedDepsRule,
@@ -19,6 +10,15 @@ import {
 	makeDirectPathsRule,
 	makePackageJsonExtractor,
 } from "@view-ignored/target-npm"
+import {
+	type Extractor,
+	ruleTest,
+	type Rule,
+	ruleCompile,
+	extractNpmignore,
+	type GlobRule,
+	makeGitSkipRule,
+} from "view-ignored/patterns"
 
 let cachedBunExcludesRule: GlobRule | null = null
 let cachedBunIncludesRule: GlobRule | null = null

@@ -1,10 +1,10 @@
 import type { CustomRule } from "view-ignored/patterns"
 
 import { test, describe, expect } from "bun:test"
-
 import { isRuleMatchPattern } from "view-ignored/patterns"
-import { testScan } from "./testScan.test.js"
+
 import { makeGit } from "./index.js"
+import { testScan } from "./testScan.test.js"
 
 function createGitIndexBuffer(paths: string[]): Uint8Array {
 	let totalLen = 12

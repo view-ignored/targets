@@ -1,13 +1,13 @@
-import type { MatcherContext, RuleMatch } from "view-ignored/patterns"
 import type { ScanOptions, FsAdapter, ScanBrowserOptions } from "view-ignored"
+import type { MatcherContext, RuleMatch } from "view-ignored/patterns"
 
 import { expect } from "bun:test"
 import { createFsFromVolume, Volume, type NestedDirectoryJSON } from "memfs"
 import * as process from "node:process"
-
 import { scan } from "view-ignored/browser/scan"
 import { scanStream } from "view-ignored/browser/stream"
 import { MatcherStream } from "view-ignored/patterns"
+
 import { sortFirstFolders } from "./testSort.test.js"
 
 export function createAdapter(vol: Volume): FsAdapter {

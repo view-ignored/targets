@@ -55,6 +55,10 @@
 		"ts-compat-5": "bun node_modules/typescript5/bin/tsc -p src/tsconfig.prod.json --noEmit --resolveJsonModule",
 		"ts-compat-6": "bun node_modules/typescript6/bin/tsc -p src/tsconfig.prod.json --noEmit"
 	},
+	"dependencies": {
+		"@view-ignored/target-jsr": "^0.1.0",
+		"@view-ignored/target-npm": "^0.1.0"
+	},
 	"devDependencies": {
 		"@release-it/keep-a-changelog": "latest",
 		"@types/bun": "latest",
@@ -78,9 +82,5 @@
 	},
 	"engines": {
 		"node": ">=22"
-	},
-	"dependencies": {
-		"@view-ignored/target-jsr": "^0.1.0",
-		"@view-ignored/target-npm": "^0.1.0"
 	}
 }

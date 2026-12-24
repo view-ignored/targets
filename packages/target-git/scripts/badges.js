@@ -56,10 +56,22 @@ function updateBadge() {
 
 	if (argv.includes("--check")) {
 		let mismatch = false
-		if (!oldWildmatch) { console.error("wildmatch-tests badge missing"); mismatch = true }
-		else if (wildmatchValue !== oldWildmatch) { console.error(`wildmatch badge outdated. Current: ${oldWildmatch}, Expected: ${wildmatchValue}`); mismatch = true }
-		if (!oldIgnore) { console.error("node-ignore-tests badge missing"); mismatch = true }
-		else if (ignoreValue !== oldIgnore) { console.error(`node-ignore badge outdated. Current: ${oldIgnore}, Expected: ${ignoreValue}`); mismatch = true }
+		if (!oldWildmatch) {
+			console.error("wildmatch-tests badge missing")
+			mismatch = true
+		} else if (wildmatchValue !== oldWildmatch) {
+			console.error(
+				`wildmatch badge outdated. Current: ${oldWildmatch}, Expected: ${wildmatchValue}`,
+			)
+			mismatch = true
+		}
+		if (!oldIgnore) {
+			console.error("node-ignore-tests badge missing")
+			mismatch = true
+		} else if (ignoreValue !== oldIgnore) {
+			console.error(`node-ignore badge outdated. Current: ${oldIgnore}, Expected: ${ignoreValue}`)
+			mismatch = true
+		}
 		if (mismatch) exit(1)
 		console.log("All badges are up to date.")
 		return
@@ -71,7 +83,10 @@ function updateBadge() {
 	const encIgnore = ignoreValue.replace(/-/g, "--").replace(/\//g, "%2F")
 	const newIgnoreBadge = `[![node-ignore-tests](https://img.shields.io/badge/node--ignore-${encIgnore}-blue)](https://github.com/view-ignored/targets/tree/main/packages/target-git/src/test-wildmatch/node-ignore.test.ts)`
 
-	if (!wildmatchRegex.test(readmeContent)) { console.error("Error: wildmatch-tests badge not found"); exit(1) }
+	if (!wildmatchRegex.test(readmeContent)) {
+		console.error("Error: wildmatch-tests badge not found")
+		exit(1)
+	}
 	readmeContent = readmeContent.replace(wildmatchRegex, newWildmatchBadge)
 
 	readmeContent = ignoreRegex.test(readmeContent)
@@ -79,7 +94,9 @@ function updateBadge() {
 		: readmeContent.replace(newWildmatchBadge, `${newWildmatchBadge}\n${newIgnoreBadge}`)
 
 	writeFileSync(README_PATH, readmeContent, "utf8")
-	console.log(`Successfully updated ${README_PATH} with wildmatch: ${wildmatchValue}, node-ignore: ${ignoreValue}`)
+	console.log(
+		`Successfully updated ${README_PATH} with wildmatch: ${wildmatchValue}, node-ignore: ${ignoreValue}`,
+	)
 }
 
 updateBadge()

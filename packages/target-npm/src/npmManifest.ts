@@ -1,5 +1,5 @@
 import type { Stats } from "node:fs"
-
+import type { FsAdapter } from "view-ignored"
 import type {
 	CustomRule,
 	GlobRule,
@@ -9,11 +9,9 @@ import type {
 	SkipRule,
 	Source,
 } from "view-ignored/patterns"
-import type { FsAdapter } from "view-ignored"
 import type { Target } from "view-ignored/target"
 
-import zeptomatch from "zeptomatch"
-
+import { scan } from "view-ignored"
 import {
 	convertExtglobToRegex,
 	PathMap,
@@ -21,7 +19,8 @@ import {
 	ruleCompile,
 	findJsonKeyRange,
 } from "view-ignored/patterns"
-import { scan } from "view-ignored"
+import zeptomatch from "zeptomatch"
+
 import { isWhitespace, trimLeadingDotSlash, join, dirname } from "./unixify.js"
 
 export function extractNoCaseNpmignore(source: Source, content: Uint8Array): void | null | Error {

@@ -1,7 +1,7 @@
 import { describe, test, expect } from "bun:test"
 
-import { testScan } from "./testScan.test.js"
 import { makeDeno } from "./index.js"
+import { testScan } from "./testScan.test.js"
 
 const denoJson = JSON.stringify({ exports: ".", name: "deno-test", version: "1.0.0" })
 

@@ -43,16 +43,16 @@ function updateBadge() {
 		/\[!\[npm-packlist-tests\]\(https:\/\/img\.shields\.io\/badge\/npm--packlist-(.*?)-blue\)\]\([^)]*\)/
 
 	const existingMatch = readmeContent.match(packlistRegex)
-	const oldValue = existingMatch
-		? decodeURIComponent(existingMatch[1]).replace(/--/g, "-")
-		: null
+	const oldValue = existingMatch ? decodeURIComponent(existingMatch[1]).replace(/--/g, "-") : null
 
 	if (argv.includes("--check")) {
 		if (!oldValue) {
 			console.error("npm-packlist-tests badge is missing from README.md")
 			exit(1)
 		} else if (packlistValue !== oldValue) {
-			console.error(`npm-packlist badge is outdated. Current: ${oldValue}, Expected: ${packlistValue}`)
+			console.error(
+				`npm-packlist badge is outdated. Current: ${oldValue}, Expected: ${packlistValue}`,
+			)
 			exit(1)
 		}
 		console.log("Badge is up to date.")

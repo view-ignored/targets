@@ -1,7 +1,7 @@
 import { describe, test, expect } from "bun:test"
 
-import { testScan } from "./testScan.test.js"
 import { makeBun } from "./index.js"
+import { testScan } from "./testScan.test.js"
 
 const packageJson = JSON.stringify({ name: "bun-test", version: "1.0.0" })
 

@@ -8,7 +8,7 @@ import {
 	type InternalRules,
 	makeGitSkipRule,
 } from "view-ignored/patterns"
-import { makePackageJsonExtractor } from "./packagejson.js"
+
 import {
 	createNpmContext,
 	initNpmContext,
@@ -18,6 +18,7 @@ import {
 	symlinkRule,
 	makeDirectPathsRule,
 } from "./npmManifest.js"
+import { makePackageJsonExtractor } from "./packagejson.js"
 
 const cachedNpmAfterExcludesRule = ruleCompile(
 	{ compiled: null, excludes: true, list: [".npmignore", ".gitignore"] },

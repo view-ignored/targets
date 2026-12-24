@@ -6,8 +6,8 @@ import type { FsAdapter } from "view-ignored"
 
 import { describe, test, expect } from "bun:test"
 import { createFsFromVolume, Volume } from "memfs"
-
 import { scan } from "view-ignored/browser/scan"
+
 import { makeGit } from "../index.js"
 
 function createAdapter(vol: Volume): FsAdapter {

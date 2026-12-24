@@ -1,6 +1,7 @@
 import type { FsAdapter } from "view-ignored"
 
 import { patternListCompile } from "view-ignored/patterns"
+
 import { dirname, join, strip, trimLeadingDotSlash } from "./unixify.js"
 
 const enum MatchMode {

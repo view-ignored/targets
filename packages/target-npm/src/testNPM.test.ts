@@ -1,7 +1,6 @@
 import { describe, test, expect } from "bun:test"
-
 import { RuleMatchKind, isRuleMatchPattern } from "view-ignored/patterns"
-import { testScan } from "./testScan.test.js"
+
 import { makeNPM } from "./index.js"
 import {
 	npmManifestParse,
@@ -11,6 +10,7 @@ import {
 	extractManifestIncludes,
 	type PackageJson,
 } from "./npmManifest.js"
+import { testScan } from "./testScan.test.js"
 
 const packageJsonNoFiles = JSON.stringify({ name: "me", version: "0.0.1" })
 

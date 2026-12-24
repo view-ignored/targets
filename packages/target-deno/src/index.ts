@@ -1,5 +1,7 @@
 import type { Target } from "view-ignored/target"
 
+import { makeJsrInit } from "@view-ignored/target-jsr"
+import { packageJsonExtractor } from "@view-ignored/target-npm"
 import {
 	type Extractor,
 	ruleTest,
@@ -9,8 +11,6 @@ import {
 	type GlobRule,
 	makeGitSkipRule,
 } from "view-ignored/patterns"
-import { packageJsonExtractor } from "@view-ignored/target-npm"
-import { makeJsrInit } from "@view-ignored/target-jsr"
 
 let cachedDenoRule: GlobRule | null = null
 

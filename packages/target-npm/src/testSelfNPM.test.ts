@@ -1,7 +1,7 @@
 import { $ } from "bun"
 import { describe, test, expect } from "bun:test"
-
 import { scan } from "view-ignored"
+
 import { makeNPM } from "./index.js"
 import { sortFirstFolders } from "./testSort.test.js"
 
